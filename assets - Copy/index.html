@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Khawar Raaj - Software Developer Portfolio</title>
+  
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+  <style>
+    /* Reset & Base */
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Inter', sans-serif;
+      background: #f9fafb;
+      color: #222;
+      line-height: 1.6;
+      transition: background 0.3s, color 0.3s;
+    }
+    a { color: #0077ff; text-decoration: none; }
+    a:hover { color: #005fcc; text-decoration: underline; }
+
+    /* Dark Mode */
+    body.dark {
+      background: #121212;
+      color: #f1f1f1;
+    }
+    body.dark a { color: #66ccff; }
+
+    header {
+      background: #222;
+      color: white;
+      text-align: center;
+      padding: 1.5rem;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+    }
+    header h1 { margin: 0; font-size: 2rem; }
+
+    nav ul {
+      list-style: none;
+      padding: 0;
+      margin: 1rem 0 0;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    nav ul li a {
+      color: #eee;
+      font-weight: 600;
+      padding: 0.3rem 0.6rem;
+    }
+    nav ul li a:hover {
+      background: #0077ff;
+      border-radius: 5px;
+      color: white;
+    }
+
+    #themeToggle {
+      margin-top: 10px;
+      background: #00b894;
+      border: none;
+      padding: 0.5rem 1rem;
+      color: white;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    section {
+      max-width: 900px;
+      margin: 3rem auto;
+      padding: 0 1rem;
+    }
+    section h2 {
+      font-size: 1.8rem;
+      color: #0077ff;
+      border-bottom: 3px solid #00b894;
+      padding-bottom: 0.4rem;
+    }
+
+    #hero {
+      background: linear-gradient(to right, #1e3c72, #2a5298);
+      color: white;
+      text-align: center;
+      padding: 4rem 1rem;
+      border-radius: 0 0 30px 30px;
+    }
+    #hero h2 {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+    }
+    #hero p {
+      font-size: 1.2rem;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    #about .container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      justify-content: center;
+    }
+    #about .container > div {
+      background: white;
+      padding: 1.5rem;
+      border-radius: 12px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+      flex: 1 1 300px;
+    }
+    body.dark #about .container > div {
+      background: #1e1e1e;
+    }
+
+    #quote-box {
+      background: white;
+      text-align: center;
+      padding: 2rem;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+    body.dark #quote-box {
+      background: #1e1e1e;
+    }
+    #quote-box button {
+      background: #00b894;
+      color: white;
+      padding: 0.7rem 1.5rem;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      margin-top: 1rem;
+    }
+
+    #contact form {
+      background: white;
+      padding: 2rem;
+      border-radius: 12px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+    body.dark #contact form {
+      background: #1e1e1e;
+    }
+    input, textarea {
+      padding: 0.8rem;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      font-family: inherit;
+    }
+    button[type="submit"] {
+      background: #0077ff;
+      color: white;
+      padding: 0.9rem;
+      font-weight: bold;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    footer {
+      background: #222;
+      color: #ccc;
+      text-align: center;
+      padding: 1.5rem 0;
+      margin-top: 2rem;
+    }
+
+    @media (max-width: 768px) {
+      nav ul {
+        flex-direction: column;
+        align-items: center;
+      }
+      #about .container {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Khawar Raaj</h1>
+    <nav>
+      <ul>
+        <li><a href="#hero">Home</a></li>
+        <li><a href="#about">About Me</a></li>
+        <li><a href="#quote-box">Motivation</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><button id="themeToggle">Dark Mode</button></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section id="hero">
+    <h2>Do what your heart tells you to do; success is in Allah's hands, not in human hands.</h2>
+    <p>"Remember, every expert was once a beginner. Success doesn’t come overnight it’s built one step, one failure, one lesson at a time. If you're tired, rest, but don’t you dare quit. You've got what it takes keep pushing, your breakthrough is closer than you think!"</p>
+  </section>
+
+  <section id="about">
+    <h2><i class="fas fa-user-code"></i> About Me</h2>
+    <div class="container">
+      <div>
+        <p><strong>Name:</strong> Khawar Raaj</p>
+        <p><strong>Profession:</strong> Management Information System</p>
+        <p><strong>Location:</strong> Karachi, Pakistan</p>
+        <p><strong>Email:</strong> <a href="mailto:khawarraaj0@gmail.com">khawarraaj0@gmail.com</a></p>
+        <p><strong>Phone:</strong> <a href="tel:+923420417314">+92-3420417314</a></p>
+        <p><strong>Resume:</strong> <a href="C:\Users\Ebad-Ullah-Siddiqui\OneDrive\Desktop\assets - Copy\assets" target="_blank">Download PDF</a></p>
+      </div>
+      <div>
+        <h3>Skills</h3>
+        <ul>
+          <li>Tech-savvy</li>
+          <li>Adaptable</li>
+          <li>Efficient</li>
+          <li>Analytical</li>
+          <li>Innovative</li>
+        <li>Automation-focused</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="quote-box">
+    <h2><i class="fas fa-lightbulb"></i> Daily Motivation</h2>
+    <p id="quote">Click the button below to get inspired!</p>
+    <button onclick="showQuote()">Get Quote</button>
+  </section>
+
+  <section id="contact">
+    <h2><i class="fas fa-envelope"></i> Contact Me</h2>
+    <form id="contactForm" novalidate>
+      <input type="text" name="name" placeholder="Your Name" required />
+      <input type="email" name="email" placeholder="Your Email" required />
+      <textarea name="message" placeholder="Your Message" required></textarea>
+      <button type="submit">Send Message</button>
+      <p id="formResponse"></p>
+    </form>
+  </section>
+
+  <footer>
+    &copy; 2025 Khawar Raaj | All rights reserved.
+  </footer>
+
+  <script>
+    const quotes = [
+      "Push yourself, because no one else is going to do it for you.",
+      "Your only limit is you.",
+      "Don’t limit your challenges. Challenge your limits.",
+      "Dream big and dare to fail.",
+      "Be so good they can’t ignore you.",
+      "The best view comes after the hardest climb.",
+      "You are capable of more than you know.",
+      "Believe in yourself even when no one else does.",
+      "Small steps every day lead to big results.",
+      "Great things never come from comfort zones.",
+"The only way to do great work is to love what you do. – Steve Jobs",
+"Don't watch the clock; do what it does. Keep going. – Sam Levenson",
+"Success is not in what you have, but who you are. – Bo Bennett",
+"The harder you work for something, the greater you'll feel when you achieve it.",
+"Dream big and dare to fail. – Norman Vaughan",
+"Your limitation—it's only your imagination.",
+"Push yourself, because no one else is going to do it for you.",
+"Great things never come from comfort zones.",
+"our limitation—it’s only your imagination.",
+"Success is not in what you have, but who you are. — Bo Bennett",
+"Do not wait; the time will never be ‘just right.’ Start where you stand.",
+"Dreams don’t work unless you do.",
+"What lies behind us and what lies before us are tiny matters compared to what lies within us.",
+"Don’t watch the clock; do what it does: keep going.",
+"The only limit to our realization of tomorrow is our doubts of today.",
+"The harder the battle, the sweeter the victory.",
+"Believe you can and you’re halfway there.",
+"If you want to fly, give up everything that weighs you down.",
+"Don’t be pushed around by the fears in your mind. Be led by the dreams in your heart.",
+"It’s not whether you get knocked down, it’s whether you get up.",
+"Success isn’t about how much money you make, it’s about the difference you make in people’s lives.",
+"Push yourself, because no one else is going to do it for you.",
+"The only way to achieve the impossible is to believe it’s possible.",
+"Act as if what you do makes a difference. It does.",
+"You don’t need to be perfect to inspire others. Let people get inspired by how you deal with your imperfections.",
+"Don’t limit your challenges. Challenge your limits.",
+"Your true power lies in your willingness to take action.",
+"Great things never come from comfort zones.",
+"You are stronger than you think, braver than you believe, and smarter than you imagine.",
+"Don’t wait for opportunity. Create it.",
+"Small steps every day lead to big changes.",
+"The pain you feel today will be the strength you feel tomorrow.",
+"Success is a series of small wins.",
+"Your mindset determines your success.",
+"Push beyond what you think is possible.",
+"Fail forward — every mistake is progress if you learn from it.",
+"Tough times never last, but tough people do.",
+"You don’t have to see the whole staircase, just take the first step.",
+"Believe in your dreams even when no one else does.",
+"Challenges are what make life interesting; overcoming them is what makes life meaningful.",
+"Great things take time. Be patient.",
+"Don’t let yesterday take up too much of today.",
+"Be the energy you want to attract.",
+"Success is not final; failure is not fatal: it is the courage to continue that counts.",
+"Dare to be yourself — everyone else is taken.",
+"Step out of your comfort zone. Growth happens there.",
+"It always seems impossible until it’s done.",
+"Hard work beats talent when talent doesn’t work hard.",
+"You are capable of more than you know.",
+"Your life does not get better by chance, it gets better by change.",
+"Stay positive, work hard, make it happen.",
+"When you feel like quitting, remember why you started.",
+"Don’t stop until you’re proud.",
+"The secret of getting ahead is getting started.",
+"No one can make you feel inferior without your consent.",
+"If you’re going through hell, keep going.",
+"Don’t count the days; make the days count.",
+"You miss 100% of the shots you don’t take.",
+"Be fearless in the pursuit of what sets your soul on fire.",
+"The best time for new beginnings is now.",
+"Success is walking from failure to failure with no loss of enthusiasm.",
+"Let your faith be bigger than your fear.",
+"Work hard in silence, let success make the noise.",
+"Your only limit is you.",
+"Opportunities don’t happen, you create them.",
+"The future belongs to those who believe in the beauty of their dreams.",
+"Don’t wait for life to happen. Make it happen.",
+"Be so good they can’t ignore you.",
+"Success isn’t given, it’s earned.",
+"The difference between ordinary and extraordinary is that little extra.",
+"Be a voice, not an echo.",
+"You were born to stand out, stop trying to fit in.",
+"Your attitude determines your direction.",
+"Don’t let the fear of striking out keep you from playing the game.",
+"What you get by achieving your goals is not as important as what you become by achieving your goals.",
+"Believe in yourself and all that you are. Know that there is something inside you that is greater than any obstacle.",
+"If it doesn’t challenge you, it won’t change you.",
+"Be stronger than your excuses.",
+"Surround yourself with positive people and positive things will happen.",
+"You are the author of your story. Don’t let others write your ending.",
+"Fail fast. Learn fast. Move on.",
+"Success is loving life and daring to live it.",
+"Life is 10% what happens to us and 90% how we react.",
+"A year from now you may wish you had started today.",
+"Your greatest asset is your mindset.",
+"When you feel like giving up, remember how far you’ve come.",
+"The only time you fail is when you stop trying.",
+"Your dreams don’t have an expiration date.",
+"Don’t limit yourself because of others’ opinions.",
+"You are the bridge between where you are and where you want to be.",
+"Some people want it to happen; others wish it would happen; you make it happen.",
+"The struggle you’re in today is developing the strength you need for tomorrow.",
+"Nothing worth having comes easy.",
+"Start where you are. Use what you have. Do what you can.",
+"Don’t be afraid of being different; be afraid of being the same as everyone else.",
+"Every morning is a new opportunity to change your life.",
+"Be patient with yourself; good things take time.",
+"Your greatness is not what you have, but what you give.",
+"Success is not measured by money or power, but by the lives you touch.",
+"Every champion was once a contender that refused to give up.",
+"The only person you are destined to become is the person you decide to be.",
+"Comparison kills creativity; stay in your lane.",
+"Discipline is choosing between what you want now and what you want most.",
+"Confidence comes not from always being right but from not fearing to be wrong.",
+"Be bold, be brave, be you.",
+"Invest in your dreams. Grind now. Shine later.",
+"Do it with passion or not at all.",
+"The best view comes after the hardest climb.",	
+
+
+
+    ];
+
+    function showQuote() {
+      const randomIndex = Math.floor(Math.random() * quotes.length);
+      document.getElementById("quote").textContent = quotes[randomIndex];
+    }
+
+    document.getElementById("contactForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      const name = this.name.value.trim();
+      const email = this.email.value.trim();
+      const message = this.message.value.trim();
+      const response = document.getElementById("formResponse");
+
+      if (name.length < 3) {
+        response.textContent = "Please enter at least 3 characters.";
+        response.style.color = "red";
+        return;
+      }
+      if (!email.match(/^[^@]+@[^@]+\.[a-z]{2,}$/)) {
+        response.textContent = "Invalid email address.";
+        response.style.color = "red";
+        return;
+      }
+      if (message.length < 10) {
+        response.textContent = "Message should be at least 10 characters.";
+        response.style.color = "red";
+        return;
+      }
+
+      response.textContent = "Thanks for your message! I’ll get back to you.";
+      response.style.color = "green";
+      this.reset();
+    });
+
+    // Dark Mode Toggle
+    document.getElementById("themeToggle").addEventListener("click", () => {
+      document.body.classList.toggle("dark");
+    });
+  </script>
+</body>
+</html>
